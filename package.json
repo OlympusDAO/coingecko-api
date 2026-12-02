@@ -26,5 +26,5 @@
     "npm": "use-pnpm",
     "yarn": "use-pnpm"
   },
-  "packageManager": "pnpm@11.28.9"
+  "packageManager": "pnpm@11.29.0"
 }
