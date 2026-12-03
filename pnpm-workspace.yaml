@@ -6,6 +6,10 @@ engineStrict: true
 minimumReleaseAge: 10080
 # Prune exceptions for versions absent from the lockfile; age expiry is reviewed separately.
 minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  # Approved to clear the critical audit finding before the release window closes.
+  # Remove after 2026-12-05 18:48:49 UTC.
+  - "cross-spawn@7.1.0"
 nodeLinker: hoisted
 overrides:
   # Pulumi runs precompiled JavaScript; omit its unused optional TypeScript runner.
@@ -19,7 +23,7 @@ overrides:
   "@grpc/grpc-js@<1.8.22": "1.14.5"
   "@grpc/grpc-js@>=1.12.0 <1.12.7": "1.14.5"
   "@protobufjs/utf8@<1.1.1": "^1.1.1"
-  "cross-spawn@<7.0.5": "^7.0.5"
+  "cross-spawn@<7.1.0": "7.1.0"
   "google-gax>@grpc/grpc-js": "1.14.5"
   "js-yaml@>=4.0.0 <4.3.2": "4.3.2"
   "jws@<4.0.1": "^4.0.1"
