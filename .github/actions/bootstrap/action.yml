@@ -2,6 +2,11 @@ name: Bootstrap CI environment
 description: Standardized repository setup for CI.
 
 inputs:
+  install-dependencies:
+    description: Install project dependencies from the frozen lockfile.
+    required: false
+    default: "true"
+
   install-foundry:
     description: Install foundry toolchain if required by the project.
     required: false
@@ -23,5 +28,6 @@ runs:
       uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
 
     - name: Install dependencies
+      if: ${{ inputs.install-dependencies == 'true' }}
       run: pnpm install --frozen-lockfile
       shell: bash
