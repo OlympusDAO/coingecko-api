@@ -2,26 +2,23 @@ name: Bootstrap CI environment
 description: Standardized repository setup for CI.
 
 inputs:
-  install-foundry:
-    description: Install foundry toolchain if required by the project.
+  install-dependencies:
+    description: Install project dependencies from the frozen lockfile.
     required: false
-    default: "false"
+    default: "true"
 
 runs:
   using: composite
   steps:
     - name: Setup Node.js
-      uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version-file: .nvmrc
 
     - name: Install pnpm
-      uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
-
-    - name: Install Foundry
-      if: ${{ inputs.install-foundry == 'true' }}
-      uses: foundry-rs/foundry-toolchain@8789b3e21e6c11b2697f5eb56eddae542f746c10 # v1.7.0
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
     - name: Install dependencies
+      if: ${{ inputs.install-dependencies == 'true' }}
       run: pnpm install --frozen-lockfile
       shell: bash

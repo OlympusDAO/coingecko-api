@@ -9,28 +9,42 @@ permissions:
 
 jobs:
   audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Bootstrap
+        uses: ./.github/actions/bootstrap
+        with:
+          install-dependencies: "false"
+      - name: Audit pnpm dependencies (fail on moderate+)
+        run: pnpm audit --audit-level moderate
+
+  comment:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
 
       - name: Bootstrap
         uses: ./.github/actions/bootstrap
-      - name: Audit pnpm dependencies (fail on moderate+)
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          install-dependencies: "false"
+      - name: Report audit findings on the PR
         uses: JamesRobertWiseman/pnpm-audit@a6a8cc297d146014c029926e49d43571e776f85e # v3.2.0
         with:
           package_json_path: ./
           github_token: ${{ secrets.GITHUB_TOKEN }}
           level: moderate
           fails: true
-          single_comment: true
-
-      - name: Audit pnpm dependencies without PR comments
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
-        run: pnpm audit --audit-level moderate
+          # v3.2.0 matches existing comments by marker without checking the author.
+          single_comment: false

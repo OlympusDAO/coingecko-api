@@ -1,6 +1,6 @@
 allowBuilds:
   # Reviewed postinstall helper required by the patched protobufjs runtime.
-  "protobufjs@7.6.5": true
+  "protobufjs@7.6.6": true
 blockExoticSubdeps: true
 engineStrict: true
 minimumReleaseAge: 10080
@@ -23,7 +23,7 @@ overrides:
   "google-gax>@grpc/grpc-js": "1.14.5"
   "js-yaml@>=4.0.0 <4.3.2": "4.3.2"
   "jws@<4.0.1": "^4.0.1"
-  "protobufjs@>=7.0.0 <7.6.5": "^7.6.5"
+  "protobufjs@>=7.0.0 <7.6.6": "7.6.6"
 preferFrozenLockfile: true
 strictDepBuilds: true
 trustLockfile: false
